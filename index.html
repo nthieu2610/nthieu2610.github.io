@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="vi" data-release="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiện ích văn bản</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <main>
+    <header><h1 id="title"></h1></header>
+    <section id="templates" hidden>
+      <div class="inline">
+        <span id="active-organization" class="status" role="status">Đang tải hồ sơ đơn vị…</span>
+        <button id="open-profile" type="button">Thiết lập hồ sơ đơn vị</button>
+      </div>
+      <div class="columns">
+        <section id="catalog" aria-label="Chọn mẫu">
+          <section id="document-sets" class="stack sample" aria-labelledby="document-sets-title">
+            <h2 id="document-sets-title">Bộ thông tin đã lưu</h2>
+            <div id="document-set-list" class="stack"></div>
+            <p id="document-sets-status" class="status" role="status"></p>
+            <button type="button" id="browse-templates" hidden>Mở danh mục mẫu</button>
+          </section>
+          <div class="tabs" aria-label="Nhóm văn bản">
+            <button type="button" data-group="outgoing" aria-pressed="true">Văn bản đi</button>
+            <button type="button" data-group="internal" aria-pressed="false">Văn bản nội bộ</button>
+          </div>
+          <label for="query">Tìm mẫu</label>
+          <input id="query" type="search" placeholder="Tên hoặc mã mẫu">
+          <p id="empty" role="status" hidden>Không tìm thấy mẫu phù hợp.</p>
+          <button id="bm1" type="button" class="template" aria-pressed="false">
+            <strong>Quyết định</strong><span>Phụ lục VII · BM1</span>
+          </button>
+          <button id="bm2" type="button" class="template" aria-pressed="true">
+            <strong>Công văn</strong><span>Phụ lục VII · BM2</span>
+          </button>
+          <button id="bm3" type="button" class="template" aria-pressed="false"><strong>Tờ trình</strong><span>Phụ lục VII · BM3</span></button>
+          <button id="bm4" type="button" class="template" aria-pressed="false"><strong>Báo cáo</strong><span>Phụ lục VII · BM4</span></button>
+          <button id="bm9" type="button" class="template" aria-pressed="false"><strong>Công điện</strong><span>Phụ lục VII · BM9</span></button>
+          <button id="bm17" type="button" class="template" aria-pressed="false"><strong>Thông báo</strong><span>Phụ lục VII · BM17</span></button>
+          <button id="bm19" type="button" class="template" aria-pressed="false" hidden><strong>Xin ý kiến nội bộ</strong><span>BM19</span></button>
+          <button id="bm20" type="button" class="template" aria-pressed="false" hidden><strong>1 Ban/Phòng, 1 lãnh đạo</strong><span>BM20</span></button>
+          <button id="bm21" type="button" class="template" aria-pressed="false" hidden><strong>2 Ban/Phòng, 1 lãnh đạo</strong><span>BM21</span></button>
+          <button id="bm22" type="button" class="template" aria-pressed="false" hidden><strong>1 Ban/Phòng, 2 lãnh đạo</strong><span>BM22</span></button>
+          <button id="bm23" type="button" class="template" aria-pressed="false" hidden><strong>3 Ban/Phòng, 2 lãnh đạo</strong><span>BM23</span></button>
+        </section>
+        <form id="document-form">
+          <button class="compact-back" id="back" type="button">‹ Chọn mẫu</button>
+          <h2>Thông tin văn bản</h2>
+          <p class="status" id="catalog-summary">Công văn · Phụ lục VII · BM2</p>
+          <div id="word-preview-controls" class="inline">
+            <button id="toggle-preview" type="button">Xem trước trên trang</button>
+            <button id="use-preview" class="primary" type="button" hidden>Dùng mẫu này</button>
+            <span id="preview-status" class="status" role="status"></span>
+          </div>
+          <label for="subject">Trích yếu</label>
+          <textarea id="subject" rows="2" maxlength="512"></textarea>
+          <label id="recipient-label" for="recipient" data-recipient>Kính gửi</label>
+          <textarea data-recipient id="recipient" rows="2" maxlength="4096" placeholder="Mỗi nơi nhận một dòng"></textarea>
+          <label for="authority" data-bm1 hidden>Thẩm quyền ban hành</label>
+          <input id="authority" data-bm1 hidden maxlength="512" value="GIÁM ĐỐC">
+          <label for="grounds" data-bm1 hidden>Căn cứ</label>
+          <textarea id="grounds" data-bm1 hidden rows="4" maxlength="4096" placeholder="Mỗi căn cứ một dòng"></textarea>
+          <label for="proposal" data-bm1 hidden>Theo đề nghị của</label>
+          <input id="proposal" data-bm1 hidden maxlength="512">
+          <label for="sender" data-bm9 hidden>Cơ quan hoặc chức danh đứng tên điện</label>
+          <input id="sender" data-bm9 hidden maxlength="512">
+          <label for="distribution">Nơi nhận</label>
+          <textarea id="distribution" rows="2" maxlength="4096" placeholder="Bổ sung nơi nhận, mỗi nơi một dòng"></textarea>
+          <label for="issue-place">Địa danh</label>
+          <input id="issue-place" value="Đà Nẵng" readonly>
+          <label for="issue-date">Ngày văn bản</label>
+          <input id="issue-date" type="date" required>
+          <fieldset id="document-organization" class="stack organization-fields">
+            <legend>Đơn vị và người ký</legend>
+          </fieldset>
+          <label for="internal-type" data-internal-type hidden>Loại văn bản nội bộ</label>
+          <select id="internal-type" data-internal-type hidden><option value="submission">Tờ trình</option><option value="report">Báo cáo</option></select>
+          <div id="internal-routing" class="stack" hidden></div>
+          <p id="document-profile-status" class="status" role="status"></p>
+          <details id="document-set-editor" class="sample">
+            <summary>Lưu để dùng lại</summary>
+            <div class="stack">
+              <label for="document-set-name">Tên bộ thông tin mới</label>
+              <input id="document-set-name" maxlength="80">
+              <label class="inline"><input id="save-set-subject" type="checkbox"> Lưu cả trích yếu</label>
+              <div class="inline">
+                <button id="save-document-set" type="button">Lưu bộ mới</button>
+                <button id="update-document-set" type="button" hidden></button>
+              </div>
+              <p id="document-set-status" class="status" role="status"></p>
+            </div>
+          </details>
+          <button class="primary" id="check-document" type="submit">Kiểm tra</button>
+        </form>
+      </div>
+    </section>
+    <section id="profile" class="stack" hidden>
+      <button id="back-to-templates" type="button" hidden>‹ Tạo từ mẫu</button>
+      <form id="profile-form" class="stack">
+        <label for="profile-catalog">Đơn vị sử dụng</label>
+        <select id="profile-catalog" required>
+          <option value="" disabled>Chọn đơn vị</option>
+          <option value="cpcetc">CPCETC</option>
+          <option value="evn">Đơn vị khác</option>
+        </select>
+        <fieldset id="profile-organization" class="stack organization-fields">
+          <legend>Thông tin mặc định cho mẫu văn bản</legend>
+        </fieldset>
+        <div id="profile-actions" class="inline">
+          <button id="edit-profile" type="button" hidden>Sửa hồ sơ</button>
+          <button id="use-profile" type="button" hidden>Dùng hồ sơ này</button>
+          <button id="delete-profile" type="button" hidden>Xóa hồ sơ</button>
+          <button id="manage-profile-suggestions" type="button" hidden>Quản lý gợi ý người ký</button>
+          <button class="primary" id="save-profile" type="submit" disabled>Lưu và sử dụng</button>
+        </div>
+        <p id="profile-status" class="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <dialog id="manage-suggestions" aria-labelledby="manage-suggestions-title">
+    <div class="stack">
+      <h2 id="manage-suggestions-title">Quản lý gợi ý người ký</h2>
+      <label for="suggestion-field">Loại gợi ý</label>
+      <select id="suggestion-field">
+        <option value="role">Chức danh</option>
+        <option value="name">Họ và tên</option>
+      </select>
+      <label for="suggestion-value">Gợi ý đã lưu</label>
+      <select id="suggestion-value"></select>
+      <p id="suggestion-status" class="status" role="status"></p>
+      <div class="inline">
+        <button type="button" id="edit-suggestion">Sửa gợi ý</button>
+        <button type="button" id="remove-suggestion">Xóa gợi ý</button>
+        <button type="button" id="close-suggestions">Đóng</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="manage-record" aria-labelledby="manage-record-title">
+    <form id="manage-record-form" class="stack">
+      <h2 id="manage-record-title"></h2>
+      <p id="manage-record-message" hidden></p>
+      <label id="manage-record-label" for="manage-record-value">Nội dung mới</label>
+      <textarea id="manage-record-value" rows="2"></textarea>
+      <p id="manage-record-status" class="status" role="status"></p>
+      <div class="inline">
+        <button type="button" id="cancel-record">Quay lại</button>
+        <button type="submit" id="confirm-record" class="primary"></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="delete-profile-dialog" aria-labelledby="delete-profile-title">
+    <form method="dialog" class="stack">
+      <h2 id="delete-profile-title">Xóa hồ sơ đơn vị?</h2>
+      <p id="delete-profile-message"></p>
+      <div class="inline">
+        <button type="submit" value="cancel" autofocus>Quay lại</button>
+        <button type="submit" value="delete">Xóa hồ sơ</button>
+      </div>
+    </form>
+  </dialog>
+  <template id="organization-fields">
+    <label>Cơ quan chủ quản<textarea name="parentOrganization" class="agency-name" rows="2" maxlength="512"
+      placeholder="TỔNG CÔNG TY&#10;ĐIỆN LỰC MIỀN TRUNG"></textarea></label>
+    <label>Đơn vị ban hành<textarea name="issuingOrganization" class="agency-name" rows="2" maxlength="512"
+      placeholder="CÔNG TY TNHH MTV&#10;THÍ NGHIỆM ĐIỆN MIỀN TRUNG"></textarea></label>
+    <label>Mã đơn vị<input name="organizationCode" maxlength="32" spellcheck="false"></label>
+    <label>Mã phòng<input name="departmentCode" maxlength="32" spellcheck="false"></label>
+    <label>Quyền hạn, chức vụ ký<textarea name="signingRole" rows="2" maxlength="256"
+      placeholder="Ví dụ: CHỦ TỊCH HỘI ĐỒNG THÀNH VIÊN"></textarea></label>
+    <label>Họ và tên người ký<input name="signerName" autocomplete="off" maxlength="128"></label>
+  </template>
+  <dialog id="check-dialog" aria-labelledby="check-title">
+    <form method="dialog" class="stack">
+      <h2 id="check-title">Kiểm tra trước khi tạo</h2>
+      <p id="summary-template">Công văn · Phụ lục VII · BM2</p>
+      <dl id="summary"></dl>
+      <p class="status">Số phát hành để trống cho văn thư.</p>
+      <p id="create-status" class="status" role="status"></p>
+      <div class="inline">
+        <button autofocus>Quay lại sửa</button>
+        <button class="primary" id="create-document" type="button">Tạo văn bản mới</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
